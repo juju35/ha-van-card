@@ -134,6 +134,24 @@ export const vnChecks = (list, st) =>
 // ── Drawings ─────────────────────────────────────────────────────────────────
 // The van and the boat, cut open (712 × 500) and seen from outside, by day and by night. The levels, the labels and their
 // wires are drawn over them by the card.
+// What every view of the boat shares: the rails, the solar arch, the flag and the sprayhood; and its sail stowed on the boom.
+const vnRig = (night) =>
+  `<path d="M200 227V197" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
+    <path d="M450 220V190" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
+    <path d="M520 217V187" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
+    <path d="M590 213V183" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
+    <path d="M96 199H200L450 190L590 183L664 178" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="1.6" />
+    <path d="M632 210V178H672L664 206" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3.5" />
+    <path d="M66 228V124M150 228V124" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="4.5" /><rect x="48" y="114" width="120" height="10" rx="2" fill="#17408f" />
+    <path d="M68 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M88 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
+    <path d="M108 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M128 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
+    <path d="M148 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><rect x="48" y="114" width="120" height="3" rx="0" fill="#6f9bea" />
+    <path d="M52 226V176" fill="none" stroke="#7a5532" stroke-width="3" /><path d="M50 176H28V194H50Z" fill="#fff" /><rect x="43" y="176" width="7" height="18" rx="0" fill="#24428f" />
+    <rect x="28" y="176" width="7.5" height="18" rx="0" fill="#d6453a" /><path d="M206 200Q210 164 250 166L272 184H222Z" fill="#24587f" />`;
+const vnStowed = (night) =>
+  `<path d="M368 140Q270 126 176 142Q168 150 176 158H368Z" fill="${night ? "#c2683f" : "#e2703a"}" /><path d="M210 134V158" fill="none" stroke="#fff" stroke-width="3" />
+    <path d="M250 134V158" fill="none" stroke="#fff" stroke-width="3" /><path d="M290 134V158" fill="none" stroke="#fff" stroke-width="3" />
+    <path d="M330 134V158" fill="none" stroke="#fff" stroke-width="3" /><rect x="172" y="157" width="206" height="7" rx="3" fill="#aab4c0" />`;
 // The camper van, cut open: the bed, the kitchen, the dinette, the cab, the battery under the seat, the gas at the back.
 export const vnVanCut = ({ night, uid }) =>
   `<defs><linearGradient id="${uid}1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? "#111b36" : "#bfe0f6"}"/>
@@ -280,21 +298,8 @@ export const vnBoatCut = ({ night, uid }) =>
     <path d="M372 0L330 224M388 0L424 222" fill="none" stroke="${night ? "#aab4c0" : "#7b8694"}" stroke-width="1.6" />
     <path d="M375 226V-30H385V226Z" fill="${night ? "#c9d0d9" : "#dfe5eb"}" stroke="#6b7685" stroke-width="1.5"/>
     <path d="M352 60H408" fill="none" stroke="${night ? "#aab4c0" : "#7b8694"}" stroke-width="3" />
-    <path d="M368 140Q270 126 176 142Q168 150 176 158H368Z" fill="${night ? "#c2683f" : "#e2703a"}" /><path d="M210 134V158" fill="none" stroke="#fff" stroke-width="3" />
-    <path d="M250 134V158" fill="none" stroke="#fff" stroke-width="3" /><path d="M290 134V158" fill="none" stroke="#fff" stroke-width="3" />
-    <path d="M330 134V158" fill="none" stroke="#fff" stroke-width="3" /><rect x="172" y="157" width="206" height="7" rx="3" fill="#aab4c0" />
-    <path d="M200 227V197" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M450 220V190" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M520 217V187" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M590 213V183" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M96 199H200L450 190L590 183L664 178" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="1.6" />
-    <path d="M632 210V178H672L664 206" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3.5" />
-    <path d="M66 228V124M150 228V124" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="4.5" /><rect x="48" y="114" width="120" height="10" rx="2" fill="#17408f" />
-    <path d="M68 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M88 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M108 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M128 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M148 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><rect x="48" y="114" width="120" height="3" rx="0" fill="#6f9bea" />
-    <path d="M52 226V176" fill="none" stroke="#7a5532" stroke-width="3" /><path d="M50 176H28V194H50Z" fill="#fff" /><rect x="43" y="176" width="7" height="18" rx="0" fill="#24428f" />
-    <rect x="28" y="176" width="7.5" height="18" rx="0" fill="#d6453a" /><path d="M206 200Q210 164 250 166L272 184H222Z" fill="#24587f" />
+    ${vnStowed(night)}
+    ${vnRig(night)}
     <path d="M232 172L250 171L262 182H234Z" fill="#a9d6f2" opacity=".85"/><path d="M222 228V198Q223 184 240 183H404Q448 184 520 220Z" fill="url(#${uid}1b)" stroke="#5b6675" stroke-width="3"/>
     <path d="M58 230L76 300Q124 342 300 350Q484 350 590 300Q640 268 668 208Q440 226 58 230Z" fill="url(#${uid}1b)" />
     <g clip-path="url(#${uid}1r)"><rect x="226" y="186" width="390" height="160" rx="0" fill="url(#${uid}1i)" /><circle cx="300" cy="206" r="85" fill="url(#${uid}1l)" />
@@ -401,21 +406,8 @@ export const vnBoat = ({ night, uid }) =>
     <path d="M372 50L330 224M388 50L424 222" fill="none" stroke="${night ? "#aab4c0" : "#7b8694"}" stroke-width="1.6" />
     <path d="M375 226V20H385V226Z" fill="${night ? "#c9d0d9" : "#dfe5eb"}" stroke="#6b7685" stroke-width="1.5"/>
     <path d="M352 110H408" fill="none" stroke="${night ? "#aab4c0" : "#7b8694"}" stroke-width="3" />
-    <path d="M368 140Q270 126 176 142Q168 150 176 158H368Z" fill="${night ? "#c2683f" : "#e2703a"}" /><path d="M210 134V158" fill="none" stroke="#fff" stroke-width="3" />
-    <path d="M250 134V158" fill="none" stroke="#fff" stroke-width="3" /><path d="M290 134V158" fill="none" stroke="#fff" stroke-width="3" />
-    <path d="M330 134V158" fill="none" stroke="#fff" stroke-width="3" /><rect x="172" y="157" width="206" height="7" rx="3" fill="#aab4c0" />
-    <path d="M200 227V197" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M450 220V190" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M520 217V187" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M590 213V183" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M96 199H200L450 190L590 183L664 178" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="1.6" />
-    <path d="M632 210V178H672L664 206" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3.5" />
-    <path d="M66 228V124M150 228V124" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="4.5" /><rect x="48" y="114" width="120" height="10" rx="2" fill="#17408f" />
-    <path d="M68 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M88 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M108 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M128 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M148 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><rect x="48" y="114" width="120" height="3" rx="0" fill="#6f9bea" />
-    <path d="M52 226V176" fill="none" stroke="#7a5532" stroke-width="3" /><path d="M50 176H28V194H50Z" fill="#fff" /><rect x="43" y="176" width="7" height="18" rx="0" fill="#24428f" />
-    <rect x="28" y="176" width="7.5" height="18" rx="0" fill="#d6453a" /><path d="M206 200Q210 164 250 166L272 184H222Z" fill="#24587f" />
+    ${vnStowed(night)}
+    ${vnRig(night)}
     <path d="M232 172L250 171L262 182H234Z" fill="#a9d6f2" opacity=".85"/><path d="M222 228V198Q223 184 240 183H404Q448 184 520 220Z" fill="url(#${uid}1)" stroke="#6b7685" stroke-width="2"/>
     <rect x="252" y="196" width="40" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" /><rect x="306" y="196" width="40" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" />
     <rect x="412" y="196" width="34" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" />
@@ -433,18 +425,7 @@ export const vnBoatSailing = ({ night, uid }) =>
     <path d="M386 28L652 206Q520 208 402 196Q438 110 386 28Z" fill="${night ? "#c8d0dc" : "#ffffff"}" stroke="#aab4c0" stroke-width="2"/>
     <path d="M370 26Q262 74 178 158H370Z" fill="${night ? "#b9c2cf" : "#f4f7fa"}" stroke="#aab4c0" stroke-width="2"/>
     <path d="M312 64L370 70M250 110L370 118" fill="none" stroke="#aab4c0" stroke-width="2" /><rect x="172" y="157" width="206" height="7" rx="3" fill="#aab4c0" />
-    <path d="M200 227V197" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M450 220V190" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M520 217V187" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M590 213V183" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3" />
-    <path d="M96 199H200L450 190L590 183L664 178" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="1.6" />
-    <path d="M632 210V178H672L664 206" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="3.5" />
-    <path d="M66 228V124M150 228V124" fill="none" stroke="${night ? "#c9d0d9" : "#8a95a3"}" stroke-width="4.5" /><rect x="48" y="114" width="120" height="10" rx="2" fill="#17408f" />
-    <path d="M68 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M88 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M108 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><path d="M128 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" />
-    <path d="M148 114V124" fill="none" stroke="#7fa6ea" stroke-width="1.5" /><rect x="48" y="114" width="120" height="3" rx="0" fill="#6f9bea" />
-    <path d="M52 226V176" fill="none" stroke="#7a5532" stroke-width="3" /><path d="M50 176H28V194H50Z" fill="#fff" /><rect x="43" y="176" width="7" height="18" rx="0" fill="#24428f" />
-    <rect x="28" y="176" width="7.5" height="18" rx="0" fill="#d6453a" /><path d="M206 200Q210 164 250 166L272 184H222Z" fill="#24587f" />
+    ${vnRig(night)}
     <path d="M232 172L250 171L262 182H234Z" fill="#a9d6f2" opacity=".85"/><path d="M222 228V198Q223 184 240 183H404Q448 184 520 220Z" fill="url(#${uid}1)" stroke="#6b7685" stroke-width="2"/>
     <rect x="252" y="196" width="40" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" /><rect x="306" y="196" width="40" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" />
     <rect x="412" y="196" width="34" height="13" rx="5" fill="${night ? "#ffdc85" : "#28415a"}" />
