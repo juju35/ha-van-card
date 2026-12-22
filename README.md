@@ -14,10 +14,13 @@
 
 <p align="center">
   <a href="https://www.home-assistant.io/integrations/victron_ble/"><img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/victron_ble.png" alt="Victron Energy" height="48"></a>&nbsp;&nbsp;
-  <a href="https://www.home-assistant.io/integrations/mopeka/"><img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/mopeka.png" alt="Mopeka" height="48"></a>
+  <a href="https://www.home-assistant.io/integrations/mopeka/"><img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/mopeka.png" alt="Mopeka" height="48"></a>&nbsp;&nbsp;
+  <a href="https://esphome.io"><img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/esphome.png" alt="ESPHome" height="48"></a>
 </p>
 
 A camper van or a boat, **cut open**: the tanks, the gas, the battery and the sun where they are on board, **how many days you can stay**, and the list before leaving.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-van-card&category=plugin)
 
 | Card | Type | What it shows |
 |---|---|---|
@@ -51,7 +54,7 @@ Any sensor on board can be used. The card finds the ones of the `device`s or the
 |:---:|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/victron_ble.png" alt="Victron BLE" width="16"> | [Victron BLE](https://www.home-assistant.io/integrations/victron_ble/) (built in) | The battery, its voltage, the solar power |
 | <img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/mopeka.png" alt="Mopeka" width="16"> | [Mopeka](https://www.home-assistant.io/integrations/mopeka/) (built in) | The gas bottles and the tanks; give the entity by hand when its name does not say *gas* or *water* |
-| | [ESPHome](https://www.home-assistant.io/integrations/esphome/), [MQTT](https://www.home-assistant.io/integrations/mqtt/) (built in) | Tanks, gas scales, temperatures, levels, bilge and anchor |
+| <img src="https://raw.githubusercontent.com/juju35/ha-van-card/main/images/esphome.png" alt="ESPHome" width="16"> | [ESPHome](https://www.home-assistant.io/integrations/esphome/), [MQTT](https://www.home-assistant.io/integrations/mqtt/) (built in) | Tanks, gas scales, temperatures, levels, bilge and anchor |
 | | [Any other](https://www.home-assistant.io/integrations/) (by hand) | Every role takes an entity |
 
 ## Prerequisites
@@ -137,18 +140,18 @@ type: custom:van-mini-card
 | `device` | string or list |  | The devices on board |
 | `area` | string |  | The area of the vehicle: everything in it is on board |
 | `battery` | string | found | The leisure battery's level (%) |
-| `voltage`, `power` | string | found | Its voltage, and the power that goes in (or out, negative) |
+| `voltage`, `power` | string | found | Its voltage, and the power that goes in (or out, negative) — **YAML only** |
 | `solar` | string | found | The solar power |
-| `fresh`, `grey`, `black` | string | found | The fresh water, the grey water and the toilet: a level in %, or a volume |
+| `fresh`, `grey`, `black` | string | found | The fresh water, the grey water and the toilet: a level in %, or a volume — `black`: **YAML only** |
 | `gas` | string | found | The gas: a level in %, or a weight |
-| `fuel` | string | found | The fuel (%), or a volume |
-| `fresh_size`, `grey_size`, `black_size`, `gas_size`, `fuel_size` | number |  | What each holds when full, in its sensor's unit; litres (kilos for the gas) for a level in % |
-| `inside`, `outside`, `fridge` | string | found | The temperatures |
+| `fuel` | string | found | The fuel (%), or a volume — **YAML only** |
+| `fresh_size`, `grey_size`, `black_size`, `gas_size`, `fuel_size` | number |  | What each holds when full, in its sensor's unit; litres (kilos for the gas) for a level in % — `black_size`, `fuel_size`: **YAML only** |
+| `inside`, `outside`, `fridge` | string | found | The temperatures — `outside`, `fridge`: **YAML only** |
 | `place` | string | found | Where it is: a `device_tracker`, or a sensor with the place's name |
-| `tilt_side`, `tilt_front` | string |  | The angles of the vehicle (°): positive when it leans right, and forward |
+| `tilt_side`, `tilt_front` | string |  | The angles of the vehicle (°): positive when it leans right, and forward — **YAML only** |
 | `anchor` | string | found | A boat: the distance from the anchor |
 | `anchor_radius` | number | `40` | *Anchor dragging* beyond it, in the sensor's unit |
-| `speed`, `wind`, `depth`, `bilge` | string | found | A boat's speed, wind, depth, and a binary sensor that is on with water in the bilge |
+| `speed`, `wind`, `depth`, `bilge` | string | found | A boat's speed, wind, depth, and a binary sensor that is on with water in the bilge — **YAML only** |
 | `low` | number | `15` | *Low* from this level down, *full* this close to the top of the grey tank and the toilet (%) |
 | `controls` | list |  | The buttons: an entity, or an object with `entity`, `name` and `icon`; a tap toggles it |
 | `checks` | list |  | The list before leaving: an entity, or an object (see below) |
@@ -173,6 +176,23 @@ Each item of `checks` can be an object (YAML only):
 | `entity` | What is checked (required) |
 | `name`, `icon` | Its name and icon |
 | `ok` | The state, or the list of states, that is right; by default what is closed, locked, off, stowed or home |
+
+### A notification
+
+The card only shows while it is open. For a message on the phone when the water runs low, an automation next to it, with your own entities:
+
+```yaml
+automation:
+  - alias: Van water low
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.van_fresh_water
+        below: 15
+    actions:
+      - action: notify.notify
+        data:
+          message: "Fresh water: {{ states('sensor.van_fresh_water') }} % left"
+```
 
 ## Screenshots
 
