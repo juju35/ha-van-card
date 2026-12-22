@@ -1,0 +1,27 @@
+{
+  "name": "ha-van-card",
+  "version": "1.0.0",
+  "description": "Illustrated Lovelace card for a camper van or a boat in Home Assistant: tanks, gas, leisure battery and solar in a cutaway, days left and a departure checklist.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-van-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-van-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/ha-van-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/cards.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.66.0"
+  }
+}
