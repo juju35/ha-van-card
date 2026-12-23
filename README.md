@@ -254,7 +254,7 @@ The source is split into ES modules under `src/shared/` (entry `src/shared/index
 
 1. Bump `version` in `package.json` and run `npm install` so that `package-lock.json` follows
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-van-card/blob/main/CHANGELOG.md)
-3. Merge a `feat` or `fix` pull request: the **Release** workflow builds the card, creates the tag and the GitHub release with the changelog sections as notes, and attaches `ha-van-card.js` and its translation files
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it builds the card, creates the tag and the GitHub release with the changelog sections as notes, and attaches `ha-van-card.js` and its translation files
 
 ## Translations
 
