@@ -5,6 +5,7 @@ import { RcCard } from "./base-card.js";
 import { rcCall, rcEsc, rcMemo, rcMoreInfo } from "./helpers.js";
 import { rcOutside, watchOutside } from "./overviews.js";
 import { rcDayStart, rcZone } from "./zone.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export const RC_MIN = 60 * 1000;
 export const RC_HOUR = 60 * RC_MIN;
@@ -303,8 +304,19 @@ export class RcSceneCard extends RcCard {
       </div>`;
   }
 
-  // The status pill's place, on the banner and on the classic header (see rcPlacePill).
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
   _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
+  // The status pill's place, on the banner and on the classic header (see rcPlacePill).
+  _measurePill() {
     for (const row of this.shadowRoot?.querySelectorAll?.(".trow") || []) {
       const banner = row.closest(".banner");
       rcPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
@@ -382,7 +394,7 @@ export class RcSceneCard extends RcCard {
 
   _bindAfter(root) {
     const on = (sel, fn) => {
-      for (const b of root.querySelectorAll(sel) || []) b.addEventListener("click", () => fn(b.dataset));
+      for (const b of root.querySelectorAll(sel) || []) rcOn(b, "click", () => fn(b.dataset));
     };
     on("[data-id]", (d) => rcMoreInfo(this, d.id));
     on("[data-fold]", (d) => {
