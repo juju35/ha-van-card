@@ -5,6 +5,7 @@ import { RcCard } from "./base-card.js";
 import { rcCall, rcEsc, rcMemo, rcMoreInfo } from "./helpers.js";
 import { rcOutside, watchOutside } from "./overviews.js";
 import { rcDayStart, rcZone } from "./zone.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export const RC_MIN = 60 * 1000;
 export const RC_HOUR = 60 * RC_MIN;
@@ -393,7 +394,7 @@ export class RcSceneCard extends RcCard {
 
   _bindAfter(root) {
     const on = (sel, fn) => {
-      for (const b of root.querySelectorAll(sel) || []) b.addEventListener("click", () => fn(b.dataset));
+      for (const b of root.querySelectorAll(sel) || []) rcOn(b, "click", () => fn(b.dataset));
     };
     on("[data-id]", (d) => rcMoreInfo(this, d.id));
     on("[data-fold]", (d) => {
