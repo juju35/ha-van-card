@@ -308,8 +308,6 @@ export class RcSceneCard extends RcCard {
   _fitPill() {
     const { style } = this;
     if (style) style.minHeight = `${this._fitHeight || 0}px`;
-    // The mini card's zoom button takes its room on the title's row: there before the pill is measured.
-    this._addZoom?.();
     this._measurePill();
     if (!style) return;
     style.minHeight = "";
