@@ -303,8 +303,19 @@ export class RcSceneCard extends RcCard {
       </div>`;
   }
 
-  // The status pill's place, on the banner and on the classic header (see rcPlacePill).
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
   _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
+  // The status pill's place, on the banner and on the classic header (see rcPlacePill).
+  _measurePill() {
     for (const row of this.shadowRoot?.querySelectorAll?.(".trow") || []) {
       const banner = row.closest(".banner");
       rcPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
